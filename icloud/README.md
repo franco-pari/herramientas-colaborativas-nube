@@ -1,60 +1,107 @@
-# Demo iCloud Drive
+# Herramientas colaborativas de almacenamiento en la nube
 
-Parte del trabajo **Estudio comparativo de herramientas de almacenamiento compartido en la nube: Dropbox, Google Drive e iCloud Drive**.
-Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional de Huancavelica.
-Curso: Herramientas Tecnológicas para Ingeniería.
+**Estudio comparativo de herramientas de almacenamiento compartido en la nube: Dropbox, Google Drive e iCloud Drive**
 
-## Objetivo
+Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional de Huancavelica
+Curso: Herramientas Tecnológicas para Ingeniería
+Docente: Ing. Enrique Huaylinos Gonzales
 
-Copiar un archivo a iCloud Drive desde Python, listar el contenido de la carpeta de destino y probar las funciones de colaboración de iCloud (compartir, edición simultánea, versiones y archivos eliminados).
+## Descripción
 
-## Qué hace el script
+Este repositorio reúne los ejemplos prácticos del trabajo que compara tres servicios de almacenamiento compartido en la nube desde la perspectiva de un equipo de estudiantes de ingeniería. Cada integrante preparó una demo en Python, probó las funciones de colaboración de su servicio y guardó las capturas como evidencia.
 
-`demo_icloud.py`:
+## Integrantes
 
-1. Crea la carpeta `Proyecto UNH` dentro de iCloud Drive, si no existe.
-2. Crea un archivo local `ejemplo.txt` con un texto de prueba.
-3. Copia el archivo a la carpeta `Proyecto UNH`.
-4. Lista los archivos de esa carpeta con su tamaño en bytes.
+| Integrante | Servicio | Carpeta |
+| --- | --- | --- |
+| Franco Royer Pari Sedano | iCloud Drive | `icloud/` |
+| vergara, tenis a Jonathan Sebastian | Google Drive | `google-drive/` |
+| Flavio César Saa Romero | Dropbox | `dropbox/` |
 
-El script no usa la API de iCloud: trabaja sobre la carpeta local que macOS sincroniza con iCloud Drive. Es el sistema el que sube el archivo a la nube.
+## Estructura del repositorio
 
-## Requisitos
+```
+herramientas-colaborativas-nube/
+├── icloud/
+│   ├── demo_icloud.py
+│   ├── requirements.txt
+│   ├── README.md
+│   └── capturas/
+├── google-drive/
+│   ├── demo_drive.py
+│   ├── requirements.txt
+│   ├── README.md
+│   └── capturas/
+├── dropbox/
+│   ├── demo_dropbox.py
+│   ├── requirements.txt
+│   ├── README.md
+│   └── capturas/
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-- Una Mac con macOS e iCloud Drive activado (Ajustes del Sistema > tu nombre > iCloud).
-- Python 3. Solo usa la biblioteca estándar (`shutil` y `pathlib`), no hay que instalar nada.
-- Permiso de acceso a archivos si macOS lo solicita.
+## Qué hace cada demo
 
-**Limitación:** el script solo funciona en macOS, porque la ruta de iCloud Drive (`Library/Mobile Documents/com~apple~CloudDocs`) no existe en Windows.
+| Carpeta | Qué automatiza | Requisitos principales |
+| --- | --- | --- |
+| `icloud/` | Copia un archivo a la carpeta local de iCloud Drive y lista su contenido | Mac con iCloud Drive activado y Python 3 (solo biblioteca estándar) |
+| `google-drive/` | Sube un archivo con la API de Google Drive, lista archivos y lo comparte como lector | Proyecto en Google Cloud con la API habilitada y credenciales propias |
+| `dropbox/` | Sube un archivo dos veces para generar versiones, lista la carpeta, muestra el historial y crea un enlace | Aplicación creada en Dropbox y un token de acceso propio |
 
 ## Cómo ejecutar
 
-```bash
+Cada carpeta tiene su propio `README.md` con los pasos detallados. En resumen:
+
+**iCloud Drive** (solo macOS)
+```
 cd icloud
 python3 demo_icloud.py
 ```
 
-Resultado esperado en la terminal:
-
+**Google Drive**
 ```
-- ejemplo.txt 19 bytes
+cd google-drive
+pip install -r requirements.txt
+python3 demo_drive.py
 ```
 
-## Contenido de la carpeta
+**Dropbox**
+```
+cd dropbox
+pip install -r requirements.txt
+export DROPBOX_TOKEN="su_token"
+python3 demo_dropbox.py
+```
+En Windows se usa `py` en lugar de `python3`, y las variables de entorno se definen en PowerShell con `$env:NOMBRE="valor"`.
 
-| Archivo o carpeta | Descripción |
-| --- | --- |
-| `demo_icloud.py` | Script de la demo |
-| `requirements.txt` | Indica que solo se usa la biblioteca estándar |
-| `ejemplo.txt` | Archivo de prueba |
-| `capturas/` | Evidencias de las pruebas |
+## Estado de las pruebas
 
-## Capturas
+| Prueba | iCloud Drive | Google Drive | Dropbox |
+| --- | --- | --- | --- |
+| Subir y listar archivos | Realizada | [Completar] | [Completar] |
+| Compartir | Realizada | [Completar] | [Completar] |
+| Edición simultánea | Realizada | [Completar] | [Completar] |
+| Versiones | Pendiente | [Completar] | [Completar] |
+| Archivos eliminados | Pendiente | No aplica | No aplica |
 
-| Archivo | Qué muestra |
-| --- | --- |
-| `01_ejecucion_terminal.png` | Ejecución del script y salida del listado |
-| `02_listado_icloud.png` | Carpeta Proyecto UNH en Finder con ejemplo.txt |
-| `03_compartir_carpeta.png` | Opción Compartir enlace aplicada a la carpeta |
-| `04a_edicion_pages.png` | Edición simultánea en Pages para iCloud, vista del integrante con Mac |
-| `04b_edicion_pages.png` | Edición simultánea desde un navegador en
+Los resultados detallados y las capturas están en la carpeta de cada servicio.
+
+## Nota sobre el equipo
+
+Un integrante trabaja con Mac y dos con Windows. Por eso las pruebas de colaboración con iCloud se hicieron abriendo los enlaces desde un navegador, sin instalar aplicaciones de Apple.
+
+## Seguridad
+
+- Las credenciales y los tokens nunca se suben al repositorio.
+- El archivo `.gitignore` excluye `token.json`, `credentials.json`, `*.token`, `.env`, `venv/` y `.DS_Store`.
+- Los enlaces de uso compartido usados en las pruebas no se publican en las capturas.
+
+## Informe
+
+Informe completo del trabajo: [Completar con el enlace o el nombre del archivo entregado].
+
+## Licencia
+
+Ver el archivo `LICENSE`.
