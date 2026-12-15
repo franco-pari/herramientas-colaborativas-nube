@@ -227,3 +227,4 @@ credentials.json
 *.token
 .env
 venv/
+.DS_Store
